@@ -43,7 +43,7 @@ impl Coordinate {
 
 fn parse_file() -> (HashSet<Coordinate>, Coordinate, usize) {
     let file = File::open(FILE_PATH);
-    let reader = BufReader::new(file.unwrap());
+    let reader: BufReader<File> = BufReader::new(file.unwrap());
     let binding = reader
         .lines()
         .collect::<Result<Vec<String>, io::Error>>()
