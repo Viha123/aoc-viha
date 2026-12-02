@@ -1,6 +1,7 @@
 use std::env;
 mod utils;
 mod day1;
+mod day2;
 
 pub static EXAMPLE_FILE: &str = "input/example.txt";
 pub static INPUT_FILE: &str = "input/input.txt";
@@ -10,6 +11,7 @@ fn main() {
     if args.len() > 1 {
         match args[1].parse::<i32>().unwrap() {
             1 => day1::driver(),
+            2 => day2::driver(),
             _ => println!("DNE :("),
         }
     }
