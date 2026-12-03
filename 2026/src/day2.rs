@@ -52,8 +52,18 @@ mod tests {
     use std::{assert_eq, ptr::eq};
 
     use super::*; // Imports everything from above module
-    assert_eq!(instruction_p1(String::from("obbvb")), 16 as usize);
-    assert_eq!(instruction_p1(String::from("roygbv")), 11 as usize);
-    assert_eq!(instruction_p1(String::from("vbgyor")), 30 as usize);
-    assert_eq!(instruction_p1(String::from("vvvvvv")), 35 as usize);
+    #[test]
+    fn test_cases_p1() {
+        assert_eq!(instruction_p1(String::from("obbvb")), 16 as usize);
+        assert_eq!(instruction_p1(String::from("roygbv")), 11 as usize);
+        assert_eq!(instruction_p1(String::from("vbgyor")), 30 as usize);
+        assert_eq!(instruction_p1(String::from("vvvvvv")), 35 as usize);
+    }
+    #[test]
+    fn test_cases_p2() {
+        assert_eq!(instruction_p2(String::from("vrvbvg")), 33 as usize);
+        assert_eq!(instruction_p2(String::from("groovyyoyo")), 55 as usize);
+        assert_eq!(instruction_p2(String::from("roygbvroygbvroygbv")), 103 as usize);
+        assert_eq!(instruction_p2(String::from("rybryb")), 32 as usize);
+    }
 }

@@ -66,7 +66,7 @@ fn part1(points: &HashSet<Coordinate>, current: &Coordinate, total_rows: usize) 
     let mut visited: HashSet<Coordinate> = HashSet::new();
     let splits = dfs(points, &mut visited, current, total_rows);
     splits
-}
+}       
 
 fn part2(points: &HashSet<Coordinate>, current: &Coordinate, total_rows: usize) -> u64 {
     let mut visited: HashSet<Coordinate> = HashSet::new();
