@@ -1,16 +1,12 @@
 use std::{ops::Index, println};
 
-use crate::utils;
+use crate::utils::{self, parse_grid};
 use std::collections::HashSet;
 use std::{assert_eq, mem};
 
 fn calculate_squares(input: Vec<String>) -> u32 {
     // brute force
-    let inp: Vec<Vec<char>> = input
-        .clone()
-        .into_iter()
-        .map(|x| x.chars().collect())
-        .collect::<Vec<Vec<char>>>();
+    let inp: Vec<Vec<char>> = utils::parse_grid(input.clone(), |x| x);
     let height = input.len();
     let width = input[0].len();
     let max_square: usize = std::cmp::min(height, width);
@@ -58,11 +54,7 @@ fn any_rot(input: Vec<String>) -> u32 {
     // all possible slopes are all change x / change in y
     // k  = num trees
     // O(k*N2)
-    let inp: Vec<Vec<char>> = input
-        .clone()
-        .into_iter()
-        .map(|x| x.chars().collect())
-        .collect::<Vec<Vec<char>>>();
+    let inp: Vec<Vec<char>> = utils::parse_grid(input.clone(), |x| x);
     let mut map: HashSet<(i32, i32)> = HashSet::new(); // (x,y)
     let height = input.len();
     let width = input[0].len();
@@ -81,10 +73,10 @@ fn any_rot(input: Vec<String>) -> u32 {
                 let mut slope: (i32, i32) = (dx.try_into().unwrap(), dy.try_into().unwrap());
                 rotate(&mut p, &mut slope);
                 let mut i: i32 = 0;
-                while i < 3 && map.contains(&p){
-                  rotate(&mut p, &mut slope);
-                  i += 1;
-                  ans += (i == 3) as u32;
+                while i < 3 && map.contains(&p) {
+                    rotate(&mut p, &mut slope);
+                    i += 1;
+                    ans += (i == 3) as u32;
                 }
             }
         }
