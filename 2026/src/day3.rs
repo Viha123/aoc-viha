@@ -84,9 +84,7 @@ fn any_rot(input: Vec<String>) -> u32 {
                 while i < 3 && map.contains(&p){
                   rotate(&mut p, &mut slope);
                   i += 1;
-                  if i == 3 {
-                    ans += 1
-                  }
+                  ans += (i == 3) as u32;
                 }
             }
         }
