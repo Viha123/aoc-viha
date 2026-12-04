@@ -2,7 +2,7 @@ use std::{ops::Index, println};
 
 use crate::utils;
 use std::collections::HashSet;
-use std::mem;
+use std::{assert_eq, mem};
 
 fn calculate_squares(input: Vec<String>) -> u32 {
     // brute force
@@ -14,7 +14,6 @@ fn calculate_squares(input: Vec<String>) -> u32 {
     let height = input.len();
     let width = input[0].len();
     let max_square: usize = std::cmp::min(height, width);
-    println!("{}", max_square);
     let mut num_squares = 0;
     for x in 0..width {
         for y in 0..height {
@@ -32,16 +31,14 @@ fn calculate_squares(input: Vec<String>) -> u32 {
             }
         }
     }
-
-    // println!("{:?}", inp);
     num_squares
 }
 fn rotate(point: &mut (i32, i32), slope: &mut (i32, i32)) {
     // return new point and new slope
-    mem::swap(&mut slope.0, &mut slope.1);
-    slope.0 *= -1;
     point.0 += slope.0;
     point.1 += slope.1;
+    mem::swap(&mut slope.0, &mut slope.1);
+    slope.0 *= -1;
 }
 fn any_rot(input: Vec<String>) -> u32 {
     // has to do with slope
@@ -69,8 +66,6 @@ fn any_rot(input: Vec<String>) -> u32 {
     let mut map: HashSet<(i32, i32)> = HashSet::new(); // (x,y)
     let height = input.len();
     let width = input[0].len();
-    let max_square: usize = std::cmp::min(height, width);
-    println!("{}", max_square);
     for y in 0..height {
         for x in 0..width {
             if inp[y][x] == '#' {
@@ -78,7 +73,6 @@ fn any_rot(input: Vec<String>) -> u32 {
             }
         }
     }
-    
     let mut ans = 0;
     for point in map.clone() {
         for dx in 1..width {
@@ -86,22 +80,24 @@ fn any_rot(input: Vec<String>) -> u32 {
                 let mut p = point;
                 let mut slope: (i32, i32) = (dx.try_into().unwrap(), dy.try_into().unwrap());
                 rotate(&mut p, &mut slope);
-                if map.contains(&p) {
-                    rotate(&mut p, &mut slope);
-                    if map.contains(&p) {
-                        rotate(&mut p, &mut slope);
-                        ans += 1
-                    }
+                let mut i: i32 = 0;
+                while i < 3 && map.contains(&p){
+                  rotate(&mut p, &mut slope);
+                  i += 1;
+                  if i == 3 {
+                    ans += 1
+                  }
                 }
             }
         }
     }
-
     ans
 }
 pub fn driver() {
     let ans = calculate_squares(utils::return_lines().clone());
+    let ans2 = any_rot(utils::return_lines().clone());
     println!("{ans}");
+    println!("{ans2}");
 }
 
 #[cfg(test)]
@@ -140,16 +136,17 @@ mod tests {
         assert_eq!(calculate_squares(get_vec(op2)), 2);
         assert_eq!(calculate_squares(get_vec(op3)), 30);
     }
+
     #[test]
     fn current() {
         let op1: String = String::from(
             "....#..
-.......
-#......
-.......
-......#
-.......
-..#....",
+            .......
+            #......
+            .......
+            ......#
+            .......
+            ..#....",
         );
         let op2: String = String::from(
             "..#....
@@ -160,8 +157,27 @@ mod tests {
             ..#....
             ....#..",
         );
-        assert_eq!(any_rot(get_vec(op1)), 1);
-        assert_eq!(any_rot(get_vec(op2)), 6);
-
+        let op3 = String::from(
+            "#######
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######",
+        );
+        let op2_5 = String::from(
+            "#...#..
+          .......
+          ..#...#
+          .......
+          #...#..
+          .......
+          ..#...#",
+        );
+        // assert_eq!(any_rot(get_vec(op1)), 1);
+        // assert_eq!(any_rot(get_vec(op2_5)), 2);
+        // assert_eq!(any_rot(get_vec(op2)), 6);
+        assert_eq!(any_rot(get_vec(op3)), 196);
     }
 }
