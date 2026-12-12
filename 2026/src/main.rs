@@ -5,7 +5,7 @@ mod day2;
 mod day3;
 mod day4;
 mod day5;
-
+mod day6;
 pub static EXAMPLE_FILE: &str = "input/example.txt";
 pub static INPUT_FILE: &str = "input/input.txt";
 fn main() {
@@ -18,6 +18,7 @@ fn main() {
             3 => day3::driver(),
             4 => day4::driver(),
             5 => day5::driver(),
+            6 => day6::driver(),
             _ => println!("DNE :("),
         }
     }
