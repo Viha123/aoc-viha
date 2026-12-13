@@ -31,4 +31,3 @@ where
         .map(|x| x.chars().map(&mut mapper).collect())
         .collect()
 }
-

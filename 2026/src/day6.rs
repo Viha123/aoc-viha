@@ -172,6 +172,7 @@ struct ExtraInfo {
 fn manhatten_distance(a: &(i32, i32), b: &(i32, i32)) -> i32 {
     (a.0 - b.0).abs() + (a.1 - b.1).abs()
 }
+// this is technically triliteration but we also ignore that
 fn triangulate(
     target: i32,
     extra_info: &Vec<ExtraInfo>,
